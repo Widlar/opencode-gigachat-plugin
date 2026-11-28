@@ -77,6 +77,21 @@ describe("GigaChat Request Translator", () => {
     expect(gigaRequest.max_tokens).toBe(512);
   });
 
+  it("honours max_completion_tokens sent by OpenCode 2.x", async () => {
+    const gigaRequest = await translateOpenAiToGigaChat(
+      {
+        model: "GigaChat-3-Ultra",
+        messages: [{ role: "user", content: "Hello" }],
+        max_completion_tokens: 8192,
+      },
+      "mock-token",
+      true,
+      "mock-ca",
+    );
+
+    expect(gigaRequest.max_tokens).toBe(8192);
+  });
+
   it("should fall back to GigaChat-2-Max model name if undefined", async () => {
     const openAiRequest = {
       messages: [{ role: "user", content: "Test model name fallback" }],

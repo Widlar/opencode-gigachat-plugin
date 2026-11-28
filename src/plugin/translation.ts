@@ -18,7 +18,15 @@ export async function translateOpenAiToGigaChat(
     stream: !!openAiBody.stream,
     temperature: openAiBody.temperature ?? 0.7,
     top_p: openAiBody.top_p ?? 1.0,
-    max_tokens: openAiBody.max_tokens ?? 1024,
+    // OpenCode 2.x sends `max_completion_tokens` (the OpenAI-compatible
+    // successor of `max_tokens`). Ignoring it silently capped every request at
+    // 1024 tokens, which truncated long answers and, worse, cut tool-call
+    // arguments in half.
+    max_tokens:
+      openAiBody.max_completion_tokens ??
+      openAiBody.max_tokens ??
+      openAiBody.max_output_tokens ??
+      1024,
   };
 
   // Determine reasoning level
