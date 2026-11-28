@@ -27,6 +27,11 @@ It uses [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and [Semantic V
 
 ### Added
 
+- One-command installer `install.sh`: downloads the latest V2 bundle, backs up
+  an existing file and stores the GigaChat key in the OpenCode service without
+  editing `opencode.json`.
+- README quick-start section for the one-command install.
+
 - Транспорт для OpenCode 2.x: локальный HTTP-эндпоинт плагина и провайдер `gigachat`, который на него указывает (`src/v2/`).
 - Тесты транспорта V2 в `src/v2/endpoint.test.ts`.
 - Сборка V2: `npm run build:release:v2` создаёт `dist/gigachat-plugin-v2.js`.
