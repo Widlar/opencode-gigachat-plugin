@@ -19,12 +19,62 @@ agent sessions work without patching `globalThis.fetch`.
 
 ---
 
+## Quick install (one command)
+
+Linux, macOS and WSL:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Widlar/opencode-gigachat-plugin/main/install.sh | bash
+```
+
+The installer:
+
+- downloads the latest `gigachat-plugin-v2.js` into
+  `~/.config/opencode/plugins/` (or `$XDG_CONFIG_HOME/opencode/plugins`);
+- backs up an existing plugin file before replacing it;
+- asks for the GigaChat key and stores it in the OpenCode service;
+- does **not** edit `opencode.json` — the plugin registers the `gigachat`
+  provider automatically.
+
+Then start a new session and choose `gigachat/GigaChat-3-Ultra`.
+
+Non-interactive install:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Widlar/opencode-gigachat-plugin/main/install.sh \
+  | GIGACHAT_CREDENTIALS='<Base64(Client_ID:Client_Secret)>' \
+    GIGACHAT_SCOPE='GIGACHAT_API_PERS' bash
+```
+
+Install a specific release:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Widlar/opencode-gigachat-plugin/main/install.sh \
+  | bash -s -- --version v1.0.3
+```
+
+Other options: `--no-auth`, `--dry-run`, `--plugin-dir DIR`, `--scope SCOPE`.
+Show them with:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Widlar/opencode-gigachat-plugin/main/install.sh | bash -s -- --help
+```
+
+### Why no config editing?
+
+When the config has no `gigachat` provider, the plugin adds one itself and
+reads `GIGACHAT_CREDENTIALS` from the service environment. That is the fastest
+path: one command, no JSON editing.
+
+The trade-off is that `/connect` and a fixed port require a declared provider.
+Use the manual installation below if you want those.
+
 ## Table of contents
 
+- [Quick install (one command)](#quick-install-one-command)
 - [Why this fork](#why-this-fork)
 - [Features](#features)
 - [Requirements](#requirements)
-- [Quick install (one command)](#quick-install-one-command)
 - [Manual installation](#manual-installation)
 - [Authentication](#authentication)
 - [Models](#models)
@@ -110,56 +160,6 @@ Verified against the live API: a 6,184-token Ultra answer now finishes with
   individuals in the freemium tier; paid corporate tiers may not include it.
 - Node.js is **not** required to use the release bundle — it contains the
   plugin and its dependencies.
-
-## Quick install (one command)
-
-Linux, macOS and WSL:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Widlar/opencode-gigachat-plugin/main/install.sh | bash
-```
-
-The installer:
-
-- downloads the latest `gigachat-plugin-v2.js` into
-  `~/.config/opencode/plugins/` (or `$XDG_CONFIG_HOME/opencode/plugins`);
-- backs up an existing plugin file before replacing it;
-- asks for the GigaChat key and stores it in the OpenCode service;
-- does **not** edit `opencode.json` — the plugin registers the `gigachat`
-  provider automatically.
-
-Then start a new session and choose `gigachat/GigaChat-3-Ultra`.
-
-Non-interactive install:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Widlar/opencode-gigachat-plugin/main/install.sh \
-  | GIGACHAT_CREDENTIALS='<Base64(Client_ID:Client_Secret)>' \
-    GIGACHAT_SCOPE='GIGACHAT_API_PERS' bash
-```
-
-Install a specific release:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Widlar/opencode-gigachat-plugin/main/install.sh \
-  | bash -s -- --version v1.0.3
-```
-
-Other options: `--no-auth`, `--dry-run`, `--plugin-dir DIR`, `--scope SCOPE`.
-Show them with:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Widlar/opencode-gigachat-plugin/main/install.sh | bash -s -- --help
-```
-
-### Why no config editing?
-
-When the config has no `gigachat` provider, the plugin adds one itself and
-reads `GIGACHAT_CREDENTIALS` from the service environment. That is the fastest
-path: one command, no JSON editing.
-
-The trade-off is that `/connect` and a fixed port require a declared provider.
-Use the manual installation below if you want those.
 
 ## Manual installation
 
