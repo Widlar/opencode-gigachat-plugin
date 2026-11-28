@@ -3,6 +3,26 @@
 This file records changes to the project.
 It uses [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-11-28
+
+### Fixed
+
+- OpenCode 2.x sends `max_completion_tokens` (the OpenAI-compatible successor
+  of `max_tokens`), but the translator read only `max_tokens` and fell back to
+  **1024** output tokens. Long answers and, more importantly, long tool-call
+  arguments were truncated — most visibly on `GigaChat-3-Ultra`. The translator
+  now honours `max_completion_tokens`, then `max_tokens`, then
+  `max_output_tokens`. Verified live: a 6,184-token Ultra answer finishes with
+  `finish_reason: "stop"` instead of being cut at 1024 with
+  `finish_reason: "length"`.
+
+### Changed
+
+- README rewritten in English around the OpenCode 2.x / GigaChat-3-Ultra use
+  case.
+- Release workflow now builds and attaches the V2 bundle
+  (`gigachat-plugin-v2.js`) alongside the legacy V1 bundle.
+
 ## [Unreleased]
 
 ### Added

@@ -1,11 +1,19 @@
 {
   "name": "opencode-gigachat-plugin",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
-  "description": "GigaCode / GigaChat API integration plugin for the OpenCode AI coding assistant",
+  "description": "OpenCode v2 plugin for GigaChat (Sber), with first-class GigaChat-3-Ultra support",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Widlar/opencode-gigachat-plugin.git"
+  },
+  "homepage": "https://github.com/Widlar/opencode-gigachat-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/Widlar/opencode-gigachat-plugin/issues"
+  },
   "scripts": {
     "build": "tsc",
     "build:release": "npm run build && node scripts/build-release.mjs",
@@ -36,11 +44,21 @@
   },
   "keywords": [
     "opencode",
-    "gigacode",
+    "opencode-plugin",
     "gigachat",
-    "plugin",
-    "auth"
+    "gigachat-ultra",
+    "sber",
+    "gigacode",
+    "openai-compatible",
+    "ai",
+    "llm",
+    "plugin"
   ],
   "author": "Antigravity SDD Orchestrator",
+  "contributors": [
+    "Sergey Quantum <modqft@gmail.com> (https://github.com/Widlar)",
+    "Makh2 (https://github.com/Makh2)",
+    "Overman775 (https://github.com/Overman775)"
+  ],
   "license": "MIT"
 }
